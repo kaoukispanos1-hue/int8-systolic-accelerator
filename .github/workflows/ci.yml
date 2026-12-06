@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install GHDL and Python packages
+        run: |
+          sudo apt-get update && sudo apt-get install -y ghdl
+          pip install -r requirements.txt
+      - name: Tests (core 1x1/4x4/8x8, UART system test, host library)
+        run: python -m pytest tests -v
+      - name: VHDL-93 check of the board build
+        run: |
+          mkdir -p b93 && cd b93
+          for f in accel_pkg pe systolic_array sdp_ram accel_core uart_tx uart_rx uart_cmd accel_top; do
+            ghdl -a --std=93c ../rtl/$f.vhd
+          done
+          ghdl -a --std=93c ../boards/de10lite/hex7seg.vhd ../boards/de10lite/de10lite_accel_top.vhd
+          ghdl -e --std=93c de10lite_accel_top

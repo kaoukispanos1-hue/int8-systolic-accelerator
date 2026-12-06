@@ -1,0 +1,35 @@
+# simulation outputs
+build/
+sim_build/
+work/
+*.cf
+*.o
+*.ghw
+*.vcd
+*.fst
+results.xml
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.sof
+*.pof
+*.sld
+greybox_tmp/
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
