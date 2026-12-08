@@ -8,6 +8,7 @@ work/
 *.vcd
 *.fst
 results.xml
+*.result.xml
 __pycache__/
 .pytest_cache/
 *.pyc
