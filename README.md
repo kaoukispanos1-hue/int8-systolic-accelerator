@@ -18,7 +18,7 @@ enough to understand completely and to fit on a $60 board.
 | int8 output stage (rounding shift, ReLU, saturation) | done, bit-exact vs Python |
 | UART protocol (`uart_cmd`) + full system through the UART pins | done, cocotb end-to-end test |
 | Python host library, tiling for any M x K x P | done, tested against a Python device model |
-| DE10-Lite build | compiled in Quartus Prime Lite 16.1 for N = 4 (results below), **not yet run on the board** |
+| DE10-Lite build | compiled in Quartus Prime Lite 16.1 for N = 4 and N = 8 (results below), **not yet run on the board** |
 | Measured speed on hardware | not measured yet |
 
 Initial version developed with AI assistance; compiled, tested and extended by me.
@@ -27,16 +27,20 @@ Initial version developed with AI assistance; compiled, tested and extended by m
 
 Full design: accelerator, UART, protocol FSM and 7-segment display, KMAX = 256.
 
-| | N = 4 |
-|---|---|
-| Logic elements | 1,906 / 49,760 (4 %) |
-| Registers | 874 |
-| Memory bits | 16,384 / 1,677,312 (1 %) |
-| Embedded multipliers (9-bit) | 16 / 288 |
-| Fmax, slow 1200 mV 85 °C | 64.89 MHz (board clock 50 MHz: timing met) |
+| | N = 4 | N = 8 |
+|---|---|---|
+| Logic elements | 1,906 / 49,760 (4 %) | 5,391 / 49,760 (11 %) |
+| Registers | 874 | 3,121 |
+| Memory bits | 16,384 / 1,677,312 (1 %) | 32,768 / 1,677,312 (2 %) |
+| Embedded multipliers (9-bit) | 16 / 288 | 64 / 288 |
+| Fmax, slow 1200 mV 85 °C | 64.89 MHz | 57.55 MHz |
 
-The numbers match the design: 16 PEs use 16 multipliers (one 8 x 8 multiply each), and
-2N = 8 operand banks of 256 bytes are 8 x 256 x 8 = 16,384 bits.
+Both builds meet timing on the 50 MHz board clock. The numbers match the design:
+N x N PEs use N x N multipliers (one 8 x 8 multiply each), 2N operand banks of 256 bytes
+use 2N x 2048 bits, and the registers grow with the PEs (8 + 8 + 32 bits each: 768 at
+N = 4, 3,072 at N = 8). Going from 16 to 64 PEs costs about 11 % in Fmax, so peak
+throughput rises from 16 x 50 MHz = 0.8 to 64 x 50 MHz = 3.2 GMAC/s at the board clock.
+The board build stays at N = 4 (`boards/de10lite/de10lite_accel_top.vhd`).
 
 ## Results (simulation)
 
