@@ -20,7 +20,7 @@ use work.accel_pkg.all;
 
 entity accel_core is
   generic (
-    N         : positive := 4;
+    N         : positive := 8;
     KMAX_LOG2 : positive := 8                       -- K up to 256
   );
   port (

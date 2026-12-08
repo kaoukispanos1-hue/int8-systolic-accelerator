@@ -10,7 +10,7 @@ enough to understand completely and to fit on a $60 board.
 
 [![CI](https://github.com/kaoukispanos1-hue/int8-systolic-accelerator/actions/workflows/ci.yml/badge.svg)](https://github.com/kaoukispanos1-hue/int8-systolic-accelerator/actions/workflows/ci.yml)
 
-## Status (honest)
+## Status
 
 | Part | State |
 |---|---|
@@ -18,7 +18,7 @@ enough to understand completely and to fit on a $60 board.
 | int8 output stage (rounding shift, ReLU, saturation) | done, bit-exact vs Python |
 | UART protocol (`uart_cmd`) + full system through the UART pins | done, cocotb end-to-end test |
 | Python host library, tiling for any M x K x P | done, tested against a Python device model |
-| DE10-Lite build | VHDL-93 clean, Quartus project included, **not yet compiled or run on the board** |
+| DE10-Lite build | VHDL-93 clean, Quartus project included, **not yet run on the board** |
 | Fmax / resources / measured speed on hardware | not measured yet |
 
 ## Results (simulation)

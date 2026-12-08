@@ -7,7 +7,7 @@ use ieee.numeric_std.all;
 
 entity accel_top is
   generic (
-    N         : positive := 4;
+    N         : positive := 8;
     KMAX_LOG2 : positive := 8;
     CLK_HZ    : positive := 50_000_000;
     BAUD      : positive := 115_200

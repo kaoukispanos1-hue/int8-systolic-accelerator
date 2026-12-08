@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_system" errors="0" failures="1" skipped="0" tests="2" time="0.108" timestamp="2026-12-07T16:38:30.777978+00:00" hostname="DESKTOP-95P0VMF"><testcase classname="test_system" name="info_and_nak" time="0.010"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796661510" /><property name="file" value="/mnt/c/fpga/int8-systolic-accelerator/tests/test_system.py" /><property name="line" value="70" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="65000.0" /><property name="sim_time_duration" value="65000.0" /><property name="sim_time_ratio" value="6489322.468785324" /></properties></testcase><testcase classname="test_system" name="matmul_over_uart" time="0.098"><failure message="K=1&#10;  [[  4400   1720  -4320   3120]&#10;   [ 11110   4343 -10908   7878]&#10;   [  6160   2408  -6048   4368]&#10;   [  4730   1849  -4644      0]]&#10;  [[  4400   1720  -4320   3120]&#10;   [ 11110   4343 -10908   7878]&#10;   [  6160   2408  -6048   4368]&#10;   [  4730   1849  -4644   3354]]&#10;assert False&#10; +  where False = &lt;function array_equal at 0x7c47890ffc30&gt;(array([[  4400,   1720,  -4320,   3120],\n       [ 11110,   4343, -10908,   7878],\n       [  6160,   2408,  -6048,   4368],\n       [  4730,   1849,  -4644,      0]], dtype=int32), array([[  4400,   1720,  -4320,   3120],\n       [ 11110,   4343, -10908,   7878],\n       [  6160,   2408,  -6048,   4368],\n       [  4730,   1849,  -4644,   3354]], dtype=int32))&#10; +    where &lt;function array_equal at 0x7c47890ffc30&gt; = np.array_equal" type="AssertionError">Traceback (most recent call last):
+  File "/mnt/c/fpga/int8-systolic-accelerator/tests/test_system.py", line 95, in matmul_over_uart
+    assert np.array_equal(c, exp), f"K={k}\n{c}\n{exp}"
+AssertionError: K=1
+  [[  4400   1720  -4320   3120]
+   [ 11110   4343 -10908   7878]
+   [  6160   2408  -6048   4368]
+   [  4730   1849  -4644      0]]
+  [[  4400   1720  -4320   3120]
+   [ 11110   4343 -10908   7878]
+   [  6160   2408  -6048   4368]
+   [  4730   1849  -4644   3354]]
+assert False
+ +  where False = &lt;function array_equal at 0x7c47890ffc30&gt;(array([[  4400,   1720,  -4320,   3120],\n       [ 11110,   4343, -10908,   7878],\n       [  6160,   2408,  -6048,   4368],\n       [  4730,   1849,  -4644,      0]], dtype=int32), array([[  4400,   1720,  -4320,   3120],\n       [ 11110,   4343, -10908,   7878],\n       [  6160,   2408,  -6048,   4368],\n       [  4730,   1849,  -4644,   3354]], dtype=int32))
+ +    where &lt;function array_equal at 0x7c47890ffc30&gt; = np.array_equal
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796661510" /><property name="file" value="/mnt/c/fpga/int8-systolic-accelerator/tests/test_system.py" /><property name="line" value="80" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="65000.000001" /><property name="sim_time_stop" value="728100.000001" /><property name="sim_time_duration" value="663100.0" /><property name="sim_time_ratio" value="6749305.196128987" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1796661510
+</system-err></testcase></testsuite></testsuites>

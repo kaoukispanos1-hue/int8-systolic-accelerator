@@ -9,7 +9,7 @@ use ieee.numeric_std.all;
 use work.accel_pkg.all;
 
 entity systolic_array is
-  generic ( N : positive := 4 );
+  generic ( N : positive := 8 );
   port (
     clk, clr, en : in  std_logic;
     a_left       : in  s8_vec_t(0 to N-1);
