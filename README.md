@@ -18,8 +18,25 @@ enough to understand completely and to fit on a $60 board.
 | int8 output stage (rounding shift, ReLU, saturation) | done, bit-exact vs Python |
 | UART protocol (`uart_cmd`) + full system through the UART pins | done, cocotb end-to-end test |
 | Python host library, tiling for any M x K x P | done, tested against a Python device model |
-| DE10-Lite build | VHDL-93 clean, Quartus project included, **not yet compiled or run on the board** |
-| Fmax / resources / measured speed on hardware | not measured yet |
+| DE10-Lite build | compiled in Quartus Prime Lite 16.1 for N = 4 (results below), **not yet run on the board** |
+| Measured speed on hardware | not measured yet |
+
+Initial version developed with AI assistance; compiled, tested and extended by me.
+
+## Results (Quartus Prime Lite 16.1, 10M50DAF484C7G)
+
+Full design: accelerator, UART, protocol FSM and 7-segment display, KMAX = 256.
+
+| | N = 4 |
+|---|---|
+| Logic elements | 1,906 / 49,760 (4 %) |
+| Registers | 874 |
+| Memory bits | 16,384 / 1,677,312 (1 %) |
+| Embedded multipliers (9-bit) | 16 / 288 |
+| Fmax, slow 1200 mV 85 °C | 64.89 MHz (board clock 50 MHz: timing met) |
+
+The numbers match the design: 16 PEs use 16 multipliers (one 8 x 8 multiply each), and
+2N = 8 operand banks of 256 bytes are 8 x 256 x 8 = 16,384 bits.
 
 ## Results (simulation)
 
