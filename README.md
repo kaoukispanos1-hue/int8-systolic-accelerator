@@ -129,6 +129,10 @@ python3 host/accel_cli.py --emulate selftest   # host library against the Python
 
 1. Open `boards/de10lite/de10lite_accel.qpf` in Quartus Prime Lite, compile, program.
 2. 3.3 V USB-UART adapter: adapter TX -> Arduino D0, adapter RX -> D1, GND -> GND.
+   No adapter? An ESP32 dev board works as one: either hold it in reset (EN to GND) and use
+   its RX0/TX0 pins, or flash a small Serial <-> Serial2 bridge sketch. `accel_cli.py` keeps
+   DTR/RTS low and waits `--settle` seconds after opening the port, so an ESP32 bridge that
+   reboots on connect does not corrupt the first reply.
 3. `python3 host/accel_cli.py --port COM5 info` then `... selftest --runs 20`.
 4. HEX3..0 shows the cycle count of the last run (e.g. `0108` = 264 for K = 256).
 

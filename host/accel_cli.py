@@ -5,6 +5,9 @@
     python3 host/accel_cli.py --port /dev/ttyUSB0 info
     python3 host/accel_cli.py --port COM5 selftest --runs 20
     python3 host/accel_cli.py --emulate selftest       # no hardware: Python model
+
+Works with any USB-UART adapter, including an ESP32 board used as a bridge
+(see the README).
 """
 import argparse
 import time
@@ -19,13 +22,21 @@ def open_port(args):
         from emulator import Emulator
         return Emulator()
     import serial                                    # pyserial
-    return serial.Serial(args.port, args.baud, timeout=2)
+    port = serial.Serial(baudrate=args.baud, timeout=2)
+    port.port = args.port
+    port.dtr = port.rts = False      # do not pulse DTR/RTS: that resets an ESP32 used as the bridge
+    port.open()
+    time.sleep(args.settle)          # let a board that did reset finish booting...
+    port.reset_input_buffer()        # ...and drop its boot messages
+    return port
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--port", default="/dev/ttyUSB0")
     ap.add_argument("--baud", type=int, default=115200)
+    ap.add_argument("--settle", type=float, default=1.0,
+                    help="seconds to wait after opening the port (default 1.0)")
     ap.add_argument("--emulate", action="store_true", help="use the Python model instead")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("info")
